@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sick Guide Japan — PC案1 左サイドバー</title>
+<meta property="og:title" content="Sick Guide Japan PC表示 案1 左サイドバー"><meta property="og:url" content="https://yukitchy.github.io/mina-jsg-pc-01/a1/"><meta property="og:image" content="https://yukitchy.github.io/mina-jsg-pc-01/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/sgj-fav-6-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* 案1 左サイドバー：説明書サイトの型。左に目次（症状8＋章3＋SOS）、右に全部を1本の読み物として流す。目次は今読んでいる所を追う */
+body{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px;padding:24px 24px 20px;border-right:1px solid var(--line);background:#fff;overflow:auto}
+.side .logo{margin-left:-4px}
+.toc{list-style:none;margin:0;padding:0}
+.toc+.lab{margin-top:4px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;margin:0 -10px;border-radius:10px;text-decoration:none;font-size:15px;transition:background .2s,color .2s}
+.toc a:hover{background:var(--bg)}
+.toc a.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+.toc .il{width:28px;height:28px}
+.toc .ja{margin-left:auto;font-size:12px;color:var(--sub)}
+.toc a.dim{opacity:.35}
+.toc .no{width:28px;text-align:center;font-size:13px;font-weight:700;color:var(--sub)}
+.sos{margin-top:auto;display:block;padding:14px 16px;border-radius:12px;background:var(--sos);color:#fff;text-decoration:none}
+.sos b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.sos span{display:block;font-size:26px;font-weight:700;line-height:1.15}
+.sos small{font-size:13px;opacity:.9}
+main{padding:56px 64px 96px;max-width:920px}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--sub);margin:12px 0 0;max-width:34em}
+.part{margin-top:64px;scroll-margin-top:32px}
+.part>header{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.part>header .no{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.12em}
+.part>header h2{font-size:28px;margin-top:4px}
+.part>header p{margin:6px 0 0;color:var(--sub)}
+.part>header .il{width:120px;height:108px}
+.sym{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.sym .il{width:72px;height:72px;margin-bottom:10px}
+.sym h3{font-size:22px}
+.sym h3 .ja{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:2px}
+.sym .see{margin-top:16px}
+.meds{list-style:none;margin:-12px 0 0;padding:0}
+.meds li+li{border-top:1px solid var(--line)}
+.none{padding:28px 0;color:var(--sub)}
+.phs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
+.cts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cts .ct{border-top:0}
+.foot{margin-top:64px;padding-top:16px;border-top:1px solid var(--ink);max-width:720px}
+</style></head><body>
+<aside class="side">
+  <a href="#top" id="lg"></a>
+  <label class="search" id="sr"><input id="q" type="search" placeholder="fever, throat, 熱…" autocomplete="off" aria-label="Search symptoms"></label>
+  <div><p class="lab">Symptoms</p><ul class="toc" id="toc"></ul></div>
+  <div><p class="lab">Guide</p><ul class="toc" id="toc2"></ul></div>
+  <a class="sos" href="#emergency"><b>Emergency</b><span>119</span><small>Ambulance · free · 24h</small></a>
+</aside>
+<main id="top">
+  <h1>Feeling sick in Japan?</h1>
+  <p class="lede">Pick what hurts on the left. See common pharmacy medicines, then show the screen to the pharmacist.</p>
+  <section class="part" id="medicine"><header><div><p class="no">01</p><h2>Find your medicine</h2><p>Click a medicine for ingredients, price and where to buy.</p></div><img class="il" src="../img/pharmacy.webp" alt="" width="120" height="108"></header><div id="syms"></div></section>
+  <section class="part" id="phrases"><header><div><p class="no">02</p><h2>At the counter</h2><p>Point at a phrase, or read it out.</p></div><img class="il" src="../img/pharmacist.webp" alt="" width="120" height="108" loading="lazy"></header><div class="phs" id="ph"></div></section>
+  <section class="part" id="doctor"><header><div><p class="no">03</p><h2>Pharmacy or doctor?</h2><p>Signs that medicine is not enough.</p></div><img class="il" src="../img/doctor.webp" alt="" width="120" height="108" loading="lazy"></header><div class="tiers" id="tiers"></div></section>
+  <section class="part" id="emergency"><header><div><p class="no" style="color:var(--sos)">04</p><h2>Emergency</h2><p>Free numbers. Call from any phone.</p></div><img class="il" src="../img/ambulance.webp" alt="" width="120" height="108" loading="lazy"></header><div class="cts" id="ct"></div></section>
+  <footer class="foot" id="disc"></footer>
+</main>
+<dialog class="pop" id="pop" aria-label="Medicine details"><div id="pc"></div></dialog>
+<script src="../data.js"></script><script src="../meds.js"></script><script src="../core.js"></script>
+<script>
+$('#lg').innerHTML=LOGO;$('#sr').insertAdjacentHTML('afterbegin',SEARCH);
+$('#toc').innerHTML=H.symptoms.map(s=>`<li><a href="#s-${s.id}" data-s="${s.id}">${ill(s.id,28)}${esc(s.en)}<span class="ja">${esc(s.ja)}</span></a></li>`).join('');
+$('#toc2').innerHTML=[['phrases','02','At the counter'],['doctor','03','Pharmacy or doctor?'],['emergency','04','Emergency']].map(([i,n,t])=>`<li><a href="#${i}" data-s="${i}"><span class="no">${n}</span>${t}</a></li>`).join('');
+function syms(q=''){const list=q.trim()?H.symptoms.filter(s=>hit(s,q)):H.symptoms;
+  $$('#toc a').forEach(a=>a.classList.toggle('dim',!!q.trim()&&!list.some(s=>s.id===a.dataset.s)));
+  $('#syms').innerHTML=list.length?list.map(s=>`<article class="sym" id="s-${s.id}"><div>${ill(s.id,72)}<h3>${esc(s.en)}<span class="ja">${esc(s.ja)}</span></h3>${seeHTML(s)}</div>
+  <ul class="meds">${s.meds.map(m=>`<li>${medRow(m)}</li>`).join('')}</ul></article>`).join(''):'<p class="none">No match. Try “fever”, “throat” or 熱.</p>';spy()}
+$('#ph').innerHTML=phrasesHTML();$('#tiers').innerHTML=tiersHTML();$('#ct').innerHTML=contactsHTML();$('#disc').innerHTML=discHTML();
+let io;function spy(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id.replace(/^s-/,'');
+  $$('.toc a').forEach(a=>a.classList.toggle('on',a.dataset.s===id))}),{rootMargin:'-30% 0px -60% 0px'});$$('.sym,#phrases,#doctor,#emergency').forEach(el=>io.observe(el))}
+$('#q').addEventListener('input',e=>syms(e.target.value));syms();
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sick Guide Japan — PC案4 薬の棚＋右の常設欄</title>
+<meta property="og:title" content="Sick Guide Japan PC表示 案4 薬の棚＋右の常設欄"><meta property="og:url" content="https://yukitchy.github.io/mina-jsg-pc-01/a4/"><meta property="og:image" content="https://yukitchy.github.io/mina-jsg-pc-01/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/sgj-fav-6-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* 案4 薬の棚：18品の箱写真を最初から全部並べ、症状で絞る。右の欄に緊急番号とフレーズを常に出しておく */
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 320px;gap:40px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:32px;padding:24px 0 0}
+.top h1{font-size:15px;font-weight:400;color:var(--sub);border-left:1px solid var(--line);padding-left:20px}
+.top .search{margin-left:auto;width:340px}
+.main{min-width:0}
+.intro{padding:40px 0 20px}
+.intro h2{font-size:40px;line-height:1.08;letter-spacing:-.02em}
+.intro p{margin:10px 0 0;color:var(--sub);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chip{min-height:44px;padding:0 14px 0 5px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip .il{width:32px;height:32px;border-radius:8px;background:#fff;padding:1px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.all{padding:0 16px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding:12px 0 16px}
+.bar b{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.bar .see{margin:0;max-width:60%}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:16px}
+.item{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden;text-align:left;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;animation:in .25s var(--ease) both}
+.item:hover{transform:translateY(-3px);box-shadow:0 10px 28px #1D252214;border-color:#cfd3cc}
+.item .th{width:100%;height:170px;border:0;border-radius:0;padding:16px;background:#fff}
+.item .tx{padding:12px 14px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;flex:1}
+.item .med-en{font-size:15px}
+.item .med-ja{font-size:12px}
+.item .for{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.item .for span{color:var(--acc);font-weight:700}
+.item .for b{font-variant-numeric:tabular-nums}
+.sec{margin-top:48px;border-top:1px solid var(--ink);padding-top:14px}
+.sec h2{font-size:24px}.sec .sub{color:var(--sub);margin:4px 0 20px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:24px 0 24px;display:flex;flex-direction:column;gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.box.red{border-color:var(--sos);border-width:2px}
+.box.red .lab{color:var(--sos)}
+.box .ct{padding:10px 0}
+.box .ct:first-of-type{border-top:0}
+.box .ct .n{font-size:22px}
+.box .ph .jp{font-size:16px}
+.box .ph:first-of-type{border-top:0}
+footer{grid-column:1/2;padding:40px 0 64px}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><span id="lg"></span><h1>Medicines for travellers in Japan</h1>
+  <label class="search" id="sr"><input id="q" type="search" placeholder="fever, throat, 熱…" autocomplete="off" aria-label="Search medicines and symptoms"></label></div>
+  <main class="main">
+    <div class="intro"><h2>Feeling sick in Japan?</h2><p>These 18 medicines are sold at most Japanese pharmacies. Pick what hurts to narrow the shelf.</p></div>
+    <ul class="chips" id="chips"></ul>
+    <div class="bar" id="bar"></div>
+    <div class="shelf" id="shelf"></div>
+    <section class="sec" id="doctor"><h2>Pharmacy or doctor?</h2><p class="sub">Signs that medicine is not enough.</p><div class="tiers" id="tiers"></div></section>
+    <footer id="disc"></footer>
+  </main>
+  <aside class="rail">
+    <div class="box red" id="emergency"><p class="lab">Emergency · free</p><div id="ct"></div></div>
+    <div class="box" id="phrases"><p class="lab">At the counter</p><div id="ph"></div></div>
+  </aside>
+</div>
+<dialog class="pop" id="pop" aria-label="Medicine details"><div id="pc"></div></dialog>
+<script src="../data.js"></script><script src="../meds.js"></script><script src="../core.js"></script>
+<script>
+$('#lg').innerHTML=LOGO;$('#sr').insertAdjacentHTML('afterbegin',SEARCH);
+let cur=null,q='';
+function draw(){
+  $('#chips').innerHTML=`<li><button class="chip all" data-c="" aria-pressed="${!cur}">All 18</button></li>`+H.symptoms.map(s=>`<li><button class="chip" data-c="${s.id}" aria-pressed="${cur===s.id}">${ill(s.id,32)}${esc(s.en)}</button></li>`).join('');
+  const s=sym(cur),t=q.trim().toLowerCase();
+  let ids=s?s.meds.map(m=>m.id):allMeds();
+  if(t)ids=ids.filter(id=>[med(id).en,med(id).ja,...symsOf(id).flatMap(x=>[x.en,x.ja,x.id])].some(v=>String(v).toLowerCase().includes(t)));
+  $('#bar').innerHTML=`<b>${s?esc(s.en)+' · ':''}${ids.length} medicine${ids.length===1?'':'s'}</b>${s?seeHTML(s):''}`;
+  $('#shelf').innerHTML=ids.length?ids.map((id,i)=>{const d=med(id);return `<button class="item" data-med="${id}" style="animation-delay:${i*20}ms">${thumb(id,170)}<span class="tx"><span class="med-en">${esc(d.en)}</span><span class="med-ja" lang="ja">${esc(d.ja)}</span><span class="med-what">${esc((s?s.meds.find(m=>m.id===id):null)?.what||whatOf(id))}</span>
+    <span class="for"><span>${symsOf(id).map(x=>esc(x.en)).join(' · ')}</span>${d.price?`<b>¥${d.price.toLocaleString('en-US')}</b>`:''}</span></span></button>`}).join(''):'<p style="color:var(--sub)">No match. Try “fever”, “throat” or 熱.</p>'}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){cur=c.dataset.c||null;draw()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;draw()});
+$('#ph').innerHTML=phrasesHTML();$('#tiers').innerHTML=tiersHTML();$('#ct').innerHTML=contactsHTML();$('#disc').innerHTML=discHTML();draw();
+</script>
+</body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sick Guide Japan — PC案3 3列ペイン</title>
+<meta property="og:title" content="Sick Guide Japan PC表示 案3 3列ペイン"><meta property="og:url" content="https://yukitchy.github.io/mina-jsg-pc-01/a3/"><meta property="og:image" content="https://yukitchy.github.io/mina-jsg-pc-01/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/sgj-fav-6-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* 案3 3列ペイン：メールアプリの型。左=症状と章、中=その症状の薬、右=薬の詳細。画面はスクロールせず、押すたびに右へ進む */
+body{height:100vh;display:grid;grid-template-columns:272px 400px 1fr;overflow:hidden}
+.col{height:100vh;overflow:auto;border-right:1px solid var(--line)}
+.c1{background:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+.c1 .logo{margin:0 0 4px 4px}
+.c1 .lab{padding:0 10px}
+.list{list-style:none;margin:6px 0 0;padding:0}
+.it{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 10px;border-radius:10px;font-size:15px;transition:background .2s,opacity .2s}
+.it:hover{background:var(--bg)}
+.it[aria-current=true]{background:var(--ink);color:#fff}
+.it[aria-current=true] .ja{color:#ffffffb3}
+.it .il{width:30px;height:30px;border-radius:7px;background:#fff;padding:1px}
+.it .ja{margin-left:auto;font-size:12px;color:var(--sub)}
+.it .n{width:30px;text-align:center;font-size:13px;font-weight:700;color:var(--sub)}
+.it.dim{opacity:.3}
+.it.red{color:var(--sos);font-weight:700}
+.it.red .n{color:var(--sos)}
+.it.red[aria-current=true]{background:var(--sos);color:#fff}
+.it.red[aria-current=true] .n{color:#fff}
+.c2{background:var(--bg);padding:32px 28px}
+.c2 h1{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.c2 h2{font-size:32px;line-height:1.1;margin-top:6px}
+.c2 h2 .ja{display:block;font-size:16px;font-weight:500;color:var(--sub);margin-top:4px}
+.c2 .head{display:grid;grid-template-columns:1fr 96px;align-items:end;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.c2 .head .il{width:96px;height:96px}
+.c2 .meds{list-style:none;margin:8px 0 0;padding:0}
+.c2 .meds li+li{border-top:1px solid var(--line)}
+.c2 .med[aria-current=true]{background:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+.c2 .see{margin-top:20px}
+.c3{border-right:0;background:#fff}
+.c3 .pc{max-width:600px;padding:48px 56px}
+.c3 .pc-hero .th{width:144px;height:144px}
+.c3 .pc-hero{grid-template-columns:144px 1fr;align-items:center}
+.c3 .pc-hero h2{font-size:30px}
+.c3 .wide{padding:48px 56px;max-width:760px}
+.c3 .wide h2{font-size:32px}
+.c3 .wide .sub{color:var(--sub);margin:6px 0 24px}
+.c3 .tiers{display:grid;gap:28px}
+.c3 .cts .ct{padding:18px 0}
+.c3 .cts .ct .n{font-size:36px}
+.empty{height:100%;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--sub);text-align:center}
+.empty .il{width:160px;height:146px}
+.foot{margin-top:auto;padding:0 10px}
+.foot button{font-size:13px;color:var(--sub);text-decoration:underline;min-height:44px}
+</style></head><body>
+<aside class="col c1"><span id="lg"></span>
+  <label class="search" id="sr"><input id="q" type="search" placeholder="fever, throat, 熱…" autocomplete="off" aria-label="Search symptoms"></label>
+  <div><p class="lab">What hurts?</p><ul class="list" id="l1"></ul></div>
+  <div><p class="lab">Guide</p><ul class="list" id="l2"></ul></div>
+  <div class="foot"><button data-go="about">About & disclaimer</button></div>
+</aside>
+<section class="col c2" id="c2"></section>
+<section class="col c3" id="c3"></section>
+<dialog class="pop" id="pop"><div id="pc"></div></dialog>
+<script src="../data.js"></script><script src="../meds.js"></script><script src="../core.js"></script>
+<script>
+$('#lg').innerHTML=LOGO;$('#sr').insertAdjacentHTML('afterbegin',SEARCH);
+const G={phrases:['02','At the counter','Point at a phrase, or read it out.','pharmacist'],doctor:['03','Pharmacy or doctor?','Signs that medicine is not enough.','doctor'],emergency:['04','Emergency','Free numbers. Call from any phone.','ambulance']};
+let cur='fever',m=null,q='';
+function left(){
+  $('#l1').innerHTML=H.symptoms.map(s=>`<li><button class="it${q.trim()&&!hit(s,q)?' dim':''}" data-go="${s.id}" aria-current="${cur===s.id}">${ill(s.id,30)}${esc(s.en)}<span class="ja">${esc(s.ja)}</span></button></li>`).join('');
+  $('#l2').innerHTML=Object.entries(G).map(([k,[n,t]])=>`<li><button class="it${k==='emergency'?' red':''}" data-go="${k}" aria-current="${cur===k}"><span class="n">${n}</span>${t}</button></li>`).join('')}
+function render(){left();const s=sym(cur);
+  if(s){document.body.style.gridTemplateColumns='';$('#c2').hidden=false;
+    $('#c2').innerHTML=`<div class="head"><div><h1>01 Find your medicine</h1><h2>${esc(s.en)}<span class="ja">${esc(s.ja)}</span></h2></div>${ill(s.id,96)}</div>
+    <ul class="meds">${s.meds.map(x=>`<li>${medRow(x).replace('<button','<button aria-current="'+(m===x.id)+'"')}</li>`).join('')}</ul>${seeHTML(s)}`;
+    $('#c3').innerHTML=m?detailHTML(m,{close:false}):`<div class="empty"><img class="il" src="../img/pharmacy.webp" alt="" width="160" height="146"><p>Click a medicine to see<br>ingredients, price and where to buy.</p></div>`;
+  }else{document.body.style.gridTemplateColumns='272px 1fr';$('#c2').hidden=true;
+    const [n,t,sub,img]=cur==='about'?['','About this guide','',null]:G[cur];
+    const body={phrases:`<div>${phrasesHTML()}</div>`,doctor:`<div class="tiers">${tiersHTML()}</div>`,emergency:`<div class="cts">${contactsHTML()}</div>`,about:discHTML()}[cur];
+    $('#c3').innerHTML=`<div class="wide stag"><div style="display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--ink);margin-bottom:8px"><div><p class="lab"${cur==='emergency'?' style="color:var(--sos)"':''}>${n}</p><h2>${t}</h2><p class="sub">${sub}</p></div>${img?ill(img,120):''}</div>${body}</div>`}
+}
+window.onMed=id=>{m=id;render();$('#c3').scrollTop=0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;m=sym(cur)?sym(cur).meds[0].id:null;render()});
+$('#q').addEventListener('input',e=>{q=e.target.value;const h=H.symptoms.filter(s=>hit(s,q));if(h.length){cur=h[0].id;m=h[0].meds[0].id;render()}else left()});
+m='tylenol';render();
+</script>
+</body></html>

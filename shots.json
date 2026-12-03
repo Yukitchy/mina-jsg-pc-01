@@ -1,0 +1,269 @@
+{
+ "a1": {
+  "top": {
+   "label": "開いた直後",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "sym": {
+   "label": "症状の段（スクロール途中）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "guide": {
+   "label": "下の章（フレーズ→受診目安）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "sos": {
+   "label": "緊急番号",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "med1280": true,
+  "med1440": true
+ },
+ "a2": {
+  "top": {
+   "label": "開いた直後（Feverが開いている）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "other": {
+   "label": "下段の症状を押した時",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "guide": {
+   "label": "フレーズ・受診目安",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "sos": {
+   "label": "緊急番号の帯",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "med1280": true,
+  "med1440": true
+ },
+ "a3": {
+  "top": {
+   "label": "開いた直後（症状→薬→詳細）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "other": {
+   "label": "別の症状を押した時",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "guide": {
+   "label": "フレーズ",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "sos": {
+   "label": "緊急番号",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "med1280": true,
+  "med1440": true
+ },
+ "a4": {
+  "top": {
+   "label": "開いた直後（18品の棚）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "other": {
+   "label": "症状で絞った時",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "guide": {
+   "label": "受診目安（棚の下）",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "med1280": true,
+  "med1440": true
+ },
+ "a5": {
+  "top": {
+   "label": "表紙と目次",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "other": {
+   "label": "症状の見開き",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "guide": {
+   "label": "フレーズの見開き",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "sos": {
+   "label": "受診目安＋緊急",
+   "1280": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   },
+   "1440": {
+    "wide": false,
+    "broken": [],
+    "small": 0
+   }
+  },
+  "med1280": true,
+  "med1440": true
+ }
+}

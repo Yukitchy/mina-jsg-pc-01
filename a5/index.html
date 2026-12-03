@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sick Guide Japan — PC案5 ガイドブック見開き</title>
+<meta property="og:title" content="Sick Guide Japan PC表示 案5 ガイドブック見開き"><meta property="og:url" content="https://yukitchy.github.io/mina-jsg-pc-01/a5/"><meta property="og:image" content="https://yukitchy.github.io/mina-jsg-pc-01/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/sgj-fav-6-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* 案5 ガイドブック見開き：旅行ガイドの1冊として、左右2ページずつめくる。右端の見出しの耳で章へ飛ぶ。←→キーでもめくれる */
+body{min-height:100vh;display:grid;place-items:center;background:#E9EBE6;padding:24px 64px 24px 24px}
+.book{position:relative;width:min(1180px,100%);height:min(720px,calc(100vh - 80px));display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:6px;box-shadow:0 1px 0 #d6d9d2,0 24px 60px #1D252226}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:48px;margin-left:-24px;background:linear-gradient(90deg,transparent,#1D25220d 45%,#1D252214 50%,#1D25220d 55%,transparent);pointer-events:none}
+.pg{position:relative;padding:44px 52px 56px;overflow:auto;display:flex;flex-direction:column}
+.pg .num{position:absolute;bottom:22px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.pg:first-child .num{left:76px}.pg:last-child .num{right:76px}
+.run{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:0 0 20px}
+.ears{position:absolute;right:-44px;top:40px;display:flex;flex-direction:column;gap:6px}
+.ear{width:44px;min-height:88px;border-radius:0 10px 10px 0;background:#F1F2EE;border:1px solid var(--line);border-left:0;writing-mode:vertical-rl;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--sub);transition:background .2s,color .2s}
+.ear:hover{color:var(--ink)}
+.ear[aria-current=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ear.red{color:var(--sos)}
+.ear.red[aria-current=true]{background:var(--sos);color:#fff;border-color:var(--sos)}
+.ear b{font-size:12px}
+.turn{position:absolute;bottom:10px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);z-index:2;display:grid;place-items:center;transition:opacity .2s}
+.turn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.turn:disabled{opacity:.25;cursor:default}
+.turn:not(:disabled):hover{border-color:var(--ink)}.prev{left:20px}.next{right:20px}
+.spread{display:contents}
+.in .pg>*{animation:in .3s var(--ease) both}
+/* 表紙と目次 */
+.cover h1{font-size:46px;line-height:1.05;letter-spacing:-.02em;margin:auto 0 12px}
+.cover .lede{font-size:18px;color:var(--sub);margin:0 0 24px}
+.cover .il{width:220px;height:200px;margin:0 0 auto}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li{border-top:1px solid var(--line)}
+.contents li:first-child{border-top:1px solid var(--ink)}
+.contents button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;font-size:16px}
+.contents button:hover .t{text-decoration:underline}
+.contents .il{width:30px;height:30px}
+.contents .ja{font-size:13px;color:var(--sub)}
+.contents .p{margin-left:auto;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.contents .ch{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:20px 0 6px}
+/* 症状ページ */
+.sp-h{display:grid;grid-template-columns:1fr 104px;align-items:end;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.sp-h .il{width:104px;height:96px}
+.sp-h h2{font-size:32px;line-height:1.1}
+.sp-h h2 .ja{display:block;font-size:16px;font-weight:500;color:var(--sub);margin-top:4px}
+.meds{list-style:none;margin:6px 0 0;padding:0}
+.meds li+li{border-top:1px solid var(--line)}
+.pg .see{margin-top:28px}
+.pg .med{padding:16px 8px}.pg .med .th{width:88px;height:88px}.pg .med{grid-template-columns:88px 1fr 16px}
+.cover .logo{align-self:flex-start;width:auto;height:43px}
+.pg .ph:first-of-type{border-top:1px solid var(--ink)}
+.pg .tiers{display:grid;gap:22px}
+.pg h2.big{font-size:32px;margin-bottom:6px}
+.pg .sub{color:var(--sub);margin:0 0 20px}
+.pg .ct .n{font-size:30px}
+</style></head><body>
+<div class="book" id="book"><div class="spread" id="sp"></div>
+  <nav class="ears" id="ears" aria-label="Chapters"></nav>
+<button class="turn prev" id="prev" aria-label="Previous pages"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="turn next" id="next" aria-label="Next pages"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<dialog class="pop" id="pop" aria-label="Medicine details"><div id="pc"></div></dialog>
+<script src="../data.js"></script><script src="../meds.js"></script><script src="../core.js"></script>
+<script>
+const S=H.symptoms;
+const symPage=s=>`<p class="run">01 · Find your medicine</p><div class="sp-h"><h2>${esc(s.en)}<span class="ja">${esc(s.ja)}</span></h2>${ill(s.id,104)}</div><ul class="meds">${s.meds.map(m=>`<li>${medRow(m)}</li>`).join('')}</ul>${seeHTML(s)}`;
+const half=(a,i)=>a.slice(i*4,i*4+4);
+// 見開きの並び：表紙＋目次 → 症状2つずつ×4 → フレーズ → 受診目安＋緊急 → 免責
+const SP=[
+  {ch:0,L:`<div class="cover" style="display:contents">${LOGO.replace('class="logo"','class="logo" style="margin-left:-4px"')}<h1>Feeling sick<br>in Japan?</h1><p class="lede">A pocket guide to Japanese pharmacies: what to buy, what to say, and when to call for help.</p><img class="il" src="../img/pharmacy.webp" alt="" width="220" height="200"></div>`,
+   R:`<div class="contents"><p class="run">Contents</p><p class="ch">01 Find your medicine</p><ol>${S.map((s,i)=>`<li><button data-to="${1+Math.floor(i/2)}">${ill(s.id,30)}<span class="t">${esc(s.en)}</span><span class="ja">${esc(s.ja)}</span><span class="p">${3+i}</span></button></li>`).join('')}</ol>
+   <p class="ch">Guide</p><ol><li><button data-to="5"><span class="t">02 At the counter</span><span class="p">11</span></button></li><li><button data-to="6"><span class="t">03 Pharmacy or doctor?</span><span class="p">13</span></button></li><li><button data-to="6"><span class="t" style="color:var(--sos)">04 Emergency</span><span class="p">14</span></button></li></ol></div>`},
+  ...[0,1,2,3].map(i=>({ch:1,L:symPage(S[i*2]),R:symPage(S[i*2+1])})),
+  {ch:2,L:`<p class="run">02 · At the counter</p><h2 class="big">At the counter</h2><p class="sub">Point at a phrase, or read it out.</p>${half(H.phrases,0).map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="jp" lang="ja">${esc(p.ja)}</div><div class="ro">${esc(p.ro)}</div></div>`).join('')}`,
+   R:`<p class="run">&nbsp;</p><img class="il" src="../img/pharmacist.webp" alt="" width="132" height="120" style="margin:0 0 30px auto;width:132px;height:120px">${half(H.phrases,1).map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="jp" lang="ja">${esc(p.ja)}</div><div class="ro">${esc(p.ro)}</div></div>`).join('')}`},
+  {ch:3,L:`<p class="run">03 · Pharmacy or doctor?</p><h2 class="big">Pharmacy or doctor?</h2><p class="sub">Signs that medicine is not enough.</p><div class="tiers">${tiersHTML()}</div>`,
+   R:`<p class="run" style="color:var(--sos)">04 · Emergency</p><div class="sp-h" style="border-color:var(--sos)"><h2>Emergency<span class="ja" style="font-family:var(--f-b)">Free numbers. Call from any phone.</span></h2>${ill('ambulance',104)}</div><div>${contactsHTML()}</div>`},
+  {ch:5,L:`<p class="run">About this guide</p>${discHTML()}`,R:`<div class="cover" style="display:contents"><img class="il" src="../img/doctor.webp" alt="" width="220" height="200" style="margin:auto"></div>`}
+];
+const EARS=[[0,'Contents',''],[1,'Medicine','01'],[5,'Phrases','02'],[6,'Doctor?','03'],[6,'SOS','04','red']];
+let at=0;
+function go(n){at=Math.max(0,Math.min(SP.length-1,n));const s=SP[at],b=$('#book');
+  $('#sp').innerHTML=`<div class="pg">${s.L}<span class="num">${at*2+1}</span></div><div class="pg">${s.R}<span class="num">${at*2+2}</span></div>`;
+  b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
+  $('#ears').innerHTML=EARS.map(([to,t,n,c],i)=>{const on=[at===0,at>=1&&at<=4,at===5,at===6,at===6][i];return `<button class="ear${c?' '+c:''}" data-to="${to}" aria-current="${on}">${n?`<b>${n}</b>`:''}${t}</button>`}).join('');
+  $('#prev').disabled=at===0;$('#next').disabled=at===SP.length-1}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(t)go(+t.dataset.to)});
+$('#prev').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1);
+document.addEventListener('keydown',e=>{if($('#pop').open)return;if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+go(0);
+</script>
+</body></html>

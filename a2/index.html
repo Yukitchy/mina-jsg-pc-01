@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sick Guide Japan — PC案2 上部ナビ＋症状グリッド</title>
+<meta property="og:title" content="Sick Guide Japan PC表示 案2 上部ナビ＋症状グリッド"><meta property="og:url" content="https://yukitchy.github.io/mina-jsg-pc-01/a2/"><meta property="og:image" content="https://yukitchy.github.io/mina-jsg-pc-01/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/sgj-fav-6-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* 案2 上部ナビ＋症状グリッド：症状8つを絵の大タイル4×2で1画面に。押したタイルの段の真下に薬が開く */
+.nav{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav>div,.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.nav>div{display:flex;align-items:center;gap:32px;height:72px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s}
+.nav nav a:hover{background:var(--bg)}
+.nav .sos{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--sos);color:#fff;font-weight:700;text-decoration:none}
+.nav .sos b{font-size:20px}
+.hero{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:end;padding:56px 0 32px}
+h1{font-size:48px;line-height:1.05;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--sub);margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{display:grid;grid-template-columns:1fr 88px;align-items:end;gap:8px;min-height:132px;padding:18px 16px 14px 20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.tile:hover{border-color:var(--ink)}
+.tile[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tile.dim{opacity:.35}
+.tile b{display:block;font-size:20px;line-height:1.2}
+.tile .ja{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.tile small{display:block;font-size:13px;color:var(--acc);font-weight:700;margin-top:10px}
+.tile .il{width:88px;height:88px}
+.panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr) 260px;gap:16px;padding:20px;border-radius:var(--r);background:var(--acc-soft);animation:in .25s var(--ease)}
+.card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:#fff;text-align:left;transition:transform .2s var(--ease),box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #1D252214}
+.card .th{width:100%;height:150px;border:0}
+.card .med-en{font-size:17px}
+.card .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--acc)}
+.panel .see{margin:0;align-self:start;background:#fff;border-radius:0 12px 12px 0;padding:14px 16px}
+h2{font-size:28px}
+.sec,.band{scroll-margin-top:72px}
+.sec{padding:72px 0 0}
+.sec>header{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.sec>header p{margin:4px 0 0;color:var(--sub)}
+.sec>header .il{width:110px;height:96px}
+.phs{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.band{margin-top:72px;background:var(--sos-soft);border-top:3px solid var(--sos)}
+.band .wrap{display:grid;grid-template-columns:260px repeat(3,1fr);gap:32px;padding-top:32px;padding-bottom:32px;align-items:start}
+.band h2{color:var(--sos)}
+.band .ct{border-top:0;padding:0}
+footer{padding:32px 0 64px}
+footer .wrap{columns:2;column-gap:48px}
+</style></head><body>
+<div class="nav"><div><span id="lg"></span><nav><a href="#medicine">Medicine</a><a href="#phrases">Phrases</a><a href="#doctor">Doctor?</a></nav><a class="sos" href="#emergency">Emergency <b>119</b></a></div></div>
+<div class="wrap" id="medicine">
+  <div class="hero"><div><h1>Feeling sick in Japan?</h1><p class="lede">Pick what hurts. See common medicines and show your screen to the pharmacist.</p></div>
+  <label class="search" id="sr"><input id="q" type="search" placeholder="fever, throat, 熱…" autocomplete="off" aria-label="Search symptoms"></label></div>
+  <div class="grid" id="grid"></div>
+  <section class="sec" id="phrases"><header><div><h2>At the counter</h2><p>Point at a phrase, or read it out.</p></div><img class="il" src="../img/pharmacist.webp" alt="" width="110" height="96" loading="lazy"></header><div class="phs" id="ph"></div></section>
+  <section class="sec" id="doctor"><header><div><h2>Pharmacy or doctor?</h2><p>Signs that medicine is not enough.</p></div><img class="il" src="../img/doctor.webp" alt="" width="110" height="96" loading="lazy"></header><div class="tiers" id="tiers"></div></section>
+</div>
+<section class="band" id="emergency"><div class="wrap"><div><h2>Emergency</h2><p class="disc" style="margin-top:6px;font-size:14px">Free numbers. Call from any phone.</p></div><div id="ct" style="display:contents"></div></div></section>
+<footer><div class="wrap" id="disc"></div></footer>
+<dialog class="pop" id="pop" aria-label="Medicine details"><div id="pc"></div></dialog>
+<script src="../data.js"></script><script src="../meds.js"></script><script src="../core.js"></script>
+<script>
+$('#lg').innerHTML=LOGO;$('#sr').insertAdjacentHTML('afterbegin',SEARCH);
+let open=null,q='';
+function grid(){const S=H.symptoms;let h='';
+  S.forEach((s,i)=>{const dim=q.trim()&&!hit(s,q);
+    h+=`<button class="tile${dim?' dim':''}" data-t="${s.id}" aria-expanded="${open===s.id}"><span><b>${esc(s.en)}</b><span class="ja">${esc(s.ja)}</span><small>${s.meds.length} medicines</small></span>${ill(s.id,88)}</button>`;
+    const rowEnd=i%4===3||i===S.length-1,o=sym(open);
+    if(rowEnd&&o&&Math.floor(S.indexOf(o)/4)===Math.floor(i/4))
+      h+=`<div class="panel">${o.meds.map(m=>{const d=med(m.id);return `<button class="card" data-med="${m.id}">${thumb(m.id,150)}<span><span class="med-en">${esc(d.en)}</span><span class="med-ja" lang="ja">${esc(d.ja)}</span><span class="med-what">${esc(m.what)}</span></span><span class="go">Ingredients & price →</span></button>`}).join('')}${o.meds.length<3?'<span></span>':''}${seeHTML(o)}</div>`});
+  $('#grid').innerHTML=h}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;open=open===t.dataset.t?null:t.dataset.t;grid();$(`[data-t=${t.dataset.t}]`).focus()});
+$('#q').addEventListener('input',e=>{q=e.target.value;const m=H.symptoms.filter(s=>hit(s,q));if(m.length===1)open=m[0].id;grid()});
+$('#ph').innerHTML=phrasesHTML();$('#tiers').innerHTML=tiersHTML();$('#ct').innerHTML=contactsHTML();$('#disc').innerHTML=discHTML();
+open='fever';grid();
+</script>
+</body></html>
